@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>聯想 AI 供應鏈啟示｜知識分享網頁</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121933;
+      --panel-2: #182243;
+      --text: #edf2ff;
+      --muted: #aeb9d6;
+      --line: rgba(255,255,255,.09);
+      --accent: #7dd3fc;
+      --accent-2: #a78bfa;
+      --good: #86efac;
+      --warn: #fcd34d;
+      --shadow: 0 18px 45px rgba(0,0,0,.28);
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(125,211,252,.12), transparent 28%),
+        radial-gradient(circle at top left, rgba(167,139,250,.12), transparent 24%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11,16,32,.74);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 24px;
+    }
+    .brand { font-weight: 800; letter-spacing: .02em; }
+    .nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; }
+    .nav a { color: var(--muted); }
+    .hero { padding: 72px 0 42px; }
+    .eyebrow {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: rgba(125,211,252,.12); color: var(--accent);
+      font-size: 13px; font-weight: 700; letter-spacing: .04em;
+    }
+    h1 {
+      font-size: clamp(32px, 6vw, 64px);
+      line-height: 1.08; margin: 18px 0 18px;
+      letter-spacing: -.03em;
+    }
+    .lead {
+      max-width: 860px; font-size: 20px; color: var(--muted); margin-bottom: 28px;
+    }
+    .meta, .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      padding: 8px 12px; border-radius: 999px; font-size: 13px;
+      background: rgba(255,255,255,.06); color: var(--muted); border: 1px solid var(--line);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; }
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow);
+    }
+    .panel.pad { padding: 28px; }
+    .section { padding: 28px 0; }
+    .section h2 {
+      font-size: clamp(28px, 3vw, 40px);
+      margin: 0 0 18px; letter-spacing: -.02em;
+    }
+    .section-intro { color: var(--muted); max-width: 840px; margin-bottom: 18px; }
+    .summary-list, .card-list, .qa-list, .action-list { display: grid; gap: 16px; }
+    .summary-item, .card, .qa, .action-item {
+      border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+      background: rgba(255,255,255,.035);
+    }
+    .summary-item strong, .card h3, .qa h3, .action-item h3 { color: #fff; }
+    .mini-title {
+      color: var(--accent); font-weight: 800; font-size: 13px; letter-spacing: .05em; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .framework {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+    .framework .step {
+      padding: 20px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line);
+    }
+    .framework .num {
+      width: 36px; height: 36px; display: inline-grid; place-items: center;
+      border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #08111d; font-weight: 900; margin-bottom: 14px;
+    }
+    .compare {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+    }
+    .compare .old { border-left: 4px solid #f87171; }
+    .compare .new { border-left: 4px solid var(--good); }
+    ul { padding-left: 20px; margin: 12px 0 0; }
+    .quote {
+      padding: 24px; border-radius: 22px; background: linear-gradient(135deg, rgba(125,211,252,.1), rgba(167,139,250,.1));
+      border: 1px solid rgba(125,211,252,.16); font-size: 22px; font-weight: 700;
+    }
+    .footer {
+      padding: 42px 0 80px; color: var(--muted); font-size: 14px;
+    }
+    .source {
+      display: inline-flex; gap: 8px; align-items: center; margin-top: 10px;
+      padding: 10px 14px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid var(--line);
+    }
+    .backtop {
+      position: fixed; right: 18px; bottom: 18px; width: 48px; height: 48px; border-radius: 50%;
+      display: grid; place-items: center; background: #1d284f; color: white; border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 980px) {
+      .grid-2, .framework, .compare { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="brand">知識分享網頁</div>
+      <div class="nav">
+        <a href="#summary">3 分鐘摘要</a>
+        <a href="#framework">核心框架</a>
+        <a href="#cases">關鍵場景</a>
+        <a href="#consulting">顧問應用</a>
+        <a href="#actions">行動清單</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero wrap">
+    <span class="eyebrow">AI供應鏈 × 數位轉型 × 資料治理</span>
+    <h1>聯想的 AI 供應鏈啟示：<br>企業別急著上 AI，先把數據地基打穩</h1>
+    <p class="lead">多數企業導入 AI 失敗，不是工具不夠強，而是資料、流程、決策邏輯還沒整合。聯想先花 5 年整理供應鏈數據與作業架構，才做出真正能跨採購、製造、物流、履約運作的企業級 AI 系統。</p>
+    <div class="chips">
+      <span class="chip">適合讀者：製造業主管 / 供應鏈主管 / 顧問</span>
+      <span class="chip">主題：資料治理、AI 架構、營運整合</span>
+      <span class="chip">重點：先地基、後擴張</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section grid-2" id="summary">
+      <div class="panel pad">
+        <div class="mini-title">3 分鐘摘要</div>
+        <h2>這篇文章真正要講的，不是 AI 多厲害，而是企業常常順序做反了</h2>
+        <div class="summary-list">
+          <div class="summary-item"><strong>問題不在 AI，而在底層資料混亂。</strong><br>各部門各看各的資料、各有各的標準時，AI 只是把原本的錯誤放大，現場自然不會信任系統建議。</div>
+          <div class="summary-item"><strong>聯想先花 5 年整理資料與流程，再做 AI。</strong><br>2017–2022 先整合供應商規劃、工廠資料、物流與履約資料，建立共同標準與單一版本數據。</div>
+          <div class="summary-item"><strong>真正有效的 AI 是一套作業系統，不是一堆零散工具。</strong><br>聯想的 iChain 把數據智慧、流程智慧、決策智慧串起來，讓供應鏈不同職能能共同做決策。</div>
+          <div class="summary-item"><strong>AI 投資要從業務優先順序出發。</strong><br>先定義韌性、營收、履約、品質等目標，再決定哪些流程值得用 AI 強化，才有機會做出企業級成果。</div>
+        </div>
+      </div>
+      <div class="panel pad">
+        <div class="mini-title">一句話洞見</div>
+        <div class="quote">AI 不是先求快，而是先求穩；不是先買工具，而是先把企業的數據與決策邏輯整理成能被 AI 正確使用的系統。</div>
+      </div>
+    </section>
+
+    <section class="section" id="framework">
+      <div class="mini-title">核心框架</div>
+      <h2>聯想的轉型邏輯，可以拆成 4 個連續步驟</h2>
+      <p class="section-intro">這不是單純導入技術，而是一條由資料治理走向跨部門決策協同的路線。真正關鍵的，是先把基礎打平，再讓 AI 上場。</p>
+      <div class="framework">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>整理資料地基</h3>
+          <p>統一欄位定義、更新節奏、資料來源與主資料標準，建立跨部門可共享的單一版本數據。</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>打通供應鏈流程</h3>
+          <p>把採購、製造、物流、履約等流程串起來，讓異常訊號不再停留在單一部門。</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>從業務目標選場景</h3>
+          <p>先看韌性、營收、品質與履約，再決定 AI 要優先投入哪些場景，而不是先追求技術展示。</p>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <h3>建立企業專屬 AI 架構</h3>
+          <p>把多年營運知識沉澱進系統，形成競爭對手難以複製的供應鏈決策能力。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cases">
+      <div class="mini-title">關鍵場景</div>
+      <h2>聯想不是空談 AI，而是把 AI 放進這 3 個高價值決策場景</h2>
+      <div class="card-list">
+        <article class="card">
+          <h3>場景一：供應商承諾不準，怎麼校正？</h3>
+          <p>市場不確定時，供應商常保守低報承諾交付量，導致規劃人員過早調整庫存與客戶承諾。聯想用多年歷史行為資料辨識低報模式，先校準可信度，再讓規劃人員看到更接近真實的供應能力。</p>
+          <ul>
+            <li>核心價值：降低錯誤反應與過度調度</li>
+            <li>實際成果：零組件交貨預測準確度提升 10%～15%</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>場景二：缺貨時，產品到底先給誰？</h3>
+          <p>很多企業在供不應求時，實際分配邏輯往往是誰喊得大聲就先給誰。聯想改用情境模擬，讓高階主管先設定優先順序，例如營收最大化、保護策略客戶或履行合約義務，再由系統轉成具體製造與履約決策。</p>
+          <ul>
+            <li>核心價值：把壓力型決策改成策略型決策</li>
+            <li>實務意義：讓資源分配與公司利益一致</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>場景三：品質問題能不能在出事前就看見？</h3>
+          <p>傳統品質管理通常等到瑕疵反映在指標上才處理。聯想利用 20 年製造異常資料建立模型，提早辨識高風險情況，在問題成形前建議檢驗或介入。</p>
+          <ul>
+            <li>核心價值：從事後檢討轉向事前預防</li>
+            <li>實務意義：降低不良率與返工成本</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="mini-title">思維對照</div>
+      <h2>傳統做法 vs 聯想做法</h2>
+      <div class="compare">
+        <div class="panel pad old">
+          <h3>多數企業常見路線</h3>
+          <ul>
+            <li>先買 AI 工具</li>
+            <li>先做局部 PoC</li>
+            <li>各部門各玩各的</li>
+            <li>資料標準沒有先統一</li>
+            <li>無法擴大應用</li>
+            <li>最後怪 AI 沒用</li>
+          </ul>
+        </div>
+        <div class="panel pad new">
+          <h3>聯想採取的路線</h3>
+          <ul>
+            <li>先整資料</li>
+            <li>先統一標準</li>
+            <li>先打通流程</li>
+            <li>再建立整合式架構</li>
+            <li>再把 AI 用在關鍵決策</li>
+            <li>最後形成可複製、可擴張的能力</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="consulting">
+      <div class="mini-title">顧問應用</div>
+      <h2>如果你是顧問，這篇可以轉成什麼提案邏輯？</h2>
+      <div class="card-list">
+        <div class="card">
+          <h3>1. 資料地基健檢</h3>
+          <p>盤點主資料、更新頻率、欄位定義、系統間落差與權責邊界，先看企業是否具備可被 AI 正確使用的資料條件。</p>
+        </div>
+        <div class="card">
+          <h3>2. 跨部門決策流程盤點</h3>
+          <p>找出採購、製造、物流、業務最常互相打架的決策點，例如缺料分配、交期承諾、供應商可信度評估。</p>
+        </div>
+        <div class="card">
+          <h3>3. 高價值 AI 場景篩選</h3>
+          <p>先從最影響營收、韌性、品質與履約的場景切入，而不是平均用力在每一個部門工具上。</p>
+        </div>
+        <div class="card">
+          <h3>4. 企業專屬決策引擎藍圖</h3>
+          <p>把 AI 定位成跨流程決策系統，而不是單點工具集合，逐步沉澱成企業自己的營運知識資產。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="actions">
+      <div class="mini-title">管理者行動清單</div>
+      <h2>給管理者的 5 個問題</h2>
+      <div class="action-list">
+        <div class="action-item"><h3>01</h3><p>我們各部門現在看的，是同一套數據嗎？</p></div>
+        <div class="action-item"><h3>02</h3><p>有哪些供應鏈決策，至今仍主要靠經驗與拍板，而不是一致邏輯？</p></div>
+        <div class="action-item"><h3>03</h3><p>我們最優先要優化的是營收、韌性、品質，還是履約？</p></div>
+        <div class="action-item"><h3>04</h3><p>我們現在的 AI 專案，是單點工具，還是能跨流程協作的架構？</p></div>
+        <div class="action-item"><h3>05</h3><p>我們有沒有把自己的營運知識沉澱成企業資產，而不是停留在少數資深人員腦中？</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="mini-title">來源與整理</div>
+      <h2>來源資訊</h2>
+      <div class="panel pad">
+        <p><strong>文章：</strong>不怕起步慢，只怕地基爛！聯想五年磨一劍，AI架構「反速成」啟示</p>
+        <p><strong>刊載來源：</strong>哈佛商業評論全球繁體中文版</p>
+        <p><strong>作者：</strong>Robert Handfield</p>
+        <p><strong>日期：</strong>2026/07/15</p>
+        <a class="source" href="https://www.hbrtaiwan.com" target="_blank" rel="noopener noreferrer">閱讀原站內容</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    本頁為文章重組後的知識分享版本，目的是幫助管理者與顧問更快抓到結構、場景與可行動觀點。
+  </footer>
+
+  <a class="backtop" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" aria-label="回到頂部">↑</a>
+</body>
+</html>
